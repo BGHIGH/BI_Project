@@ -1,0 +1,111 @@
+{
+  "temporal_features": [
+    "Hour",
+    "DayOfWeek",
+    "DayName",
+    "Month",
+    "MonthName",
+    "Day",
+    "Year",
+    "IsWeekend",
+    "IsWeekday",
+    "IsMorning",
+    "IsAfternoon",
+    "IsEvening",
+    "IsNight",
+    "Month_sin",
+    "Month_cos",
+    "Hour_sin",
+    "Hour_cos"
+  ],
+  "log_transformations": [],
+  "ratios": [
+    "Amount_Balance_Ratio",
+    "Amount_Risk_Ratio",
+    "Balance_Risk_Ratio",
+    "Amount_vs_Avg7d_Ratio",
+    "Failed_Rate_7d"
+  ],
+  "interactions": [
+    "Amount_x_Risk",
+    "Amount_x_Balance",
+    "Hour_x_Amount",
+    "DailyCount_x_Amount",
+    "PrevFraud_x_Risk"
+  ],
+  "encoded_categorical": [
+    "Transaction_Type (One-Hot: 3 colonnes)",
+    "Device_Type (One-Hot: 2 colonnes)",
+    "Location (One-Hot: 4 colonnes)",
+    "Merchant_Category (One-Hot: 4 colonnes)",
+    "Card_Type (One-Hot: 3 colonnes)",
+    "Authentication_Method (One-Hot: 3 colonnes)"
+  ],
+  "normalized": [
+    {
+      "variable": "Transaction_Amount",
+      "method": "MinMaxScaler",
+      "range": "0-1",
+      "min_original": 0.0,
+      "max_original": 1174.14
+    }
+  ],
+  "standardized": [
+    {
+      "variable": "Account_Balance",
+      "method": "StandardScaler",
+      "mean_original": 50294.065980800005,
+      "std_original": 28760.458557251815,
+      "mean_standardized": -1.9053203459407085e-16,
+      "std_standardized": 1.0000100001500025
+    },
+    {
+      "variable": "Risk_Score",
+      "method": "StandardScaler",
+      "mean_original": 0.501555518,
+      "std_original": 0.28777411902536215,
+      "mean_standardized": 7.65965069149388e-17,
+      "std_standardized": 1.0000100001500025
+    },
+    {
+      "variable": "Card_Age",
+      "method": "StandardScaler",
+      "mean_original": 119.99994,
+      "std_original": 68.98581738920267,
+      "mean_standardized": 6.94910795573378e-17,
+      "std_standardized": 1.0000100001500025
+    },
+    {
+      "variable": "Transaction_Distance",
+      "method": "StandardScaler",
+      "mean_original": 2499.1641554,
+      "std_original": 1442.0138335532922,
+      "mean_standardized": 1.3820056210533948e-16,
+      "std_standardized": 1.0000100001500025
+    },
+    {
+      "variable": "Daily_Transaction_Count",
+      "method": "StandardScaler",
+      "mean_original": 7.48524,
+      "std_original": 4.03963717625362,
+      "mean_standardized": -1.3784529073745944e-17,
+      "std_standardized": 1.0000100001500025
+    },
+    {
+      "variable": "Avg_Transaction_Amount_7d",
+      "method": "StandardScaler",
+      "mean_original": 255.2719244,
+      "std_original": 141.3822793696264,
+      "mean_standardized": 7.773337529215496e-17,
+      "std_standardized": 1.0000100001500023
+    },
+    {
+      "variable": "Failed_Transaction_Count_7d",
+      "method": "StandardScaler",
+      "mean_original": 2.00354,
+      "std_original": 1.4142727713384837,
+      "mean_standardized": -5.613287612504792e-17,
+      "std_standardized": 1.0000100001500023
+    }
+  ]
+}
